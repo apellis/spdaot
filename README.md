@@ -48,6 +48,4 @@ See SPECIFICATION.md for documentation.
 
 ##### Contact
 
-Email: [apellis@gmail.com](mailto:apellis@gmail.com)
-
-Github: [https://github.com/apellis/spdaot](https://github.com/apellis/spdaot)
+Open a PR or issue
