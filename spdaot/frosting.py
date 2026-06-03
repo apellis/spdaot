@@ -81,7 +81,7 @@ def memo(func):
             return result
         except TypeError:
             # some element of args can't be a dict key
-            return func(args)
+            return func(*args)
     return _func
 
 
@@ -92,12 +92,12 @@ def trace(func):
 
     def _func(*args):
         signature = '%s(%s)' % (func.__name__, ', '.join(map(repr, args)))
-        print '%s--> %s' % (trace.level*indent, signature)
+        print('%s--> %s' % (trace.level * indent, signature))
         trace.level += 1
         try:
             result = func(*args)
-            print '%s<-- %s == %s' % ((trace.level-1)*indent,
-                                      signature, result)
+            print('%s<-- %s == %s' % ((trace.level - 1) * indent,
+                                       signature, result))
         finally:
             trace.level -= 1
         return result

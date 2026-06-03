@@ -1,7 +1,7 @@
 """spdaot.op
 
 Overview:
-    TODO
+    Operators on algebra elements and related spaces.
 
 Classes:
     Op: wrapper class for functions considered as elements of an algebra or
@@ -9,22 +9,20 @@ Classes:
 """
 
 from numbers import Number
-from types import FunctionType, LambdaType
 from .frosting import compose
 
 
 class Op:
     """
-    TODO: docstring
+    Wrapper class for functions considered as algebra/group operators.
     """
 
     def __init__(self, func, name=None):
         """Initialize self by setting _f equal to the argument."""
+        if not callable(func):
+            raise TypeError("Op requires a callable")
         self._f = func
-        try:
-            self.name = str(name)
-        except:
-            self.name = None
+        self.name = str(name) if name is not None else None
 
     def __mul__(self, other):
         """
@@ -36,12 +34,12 @@ class Op:
         """
         if isinstance(other, Op):
             return Op(compose(self._f, other._f))
-        elif isinstance(other, FunctionType) or isinstance(other, LambdaType):
+        elif callable(other):
             return Op(compose(self._f, other))
         else:
             try:
                 return Op(lambda x: self._f(x) * other)
-            except:
+            except TypeError:
                 return NotImplemented
 
     def __rmul__(self, other):
@@ -54,12 +52,12 @@ class Op:
         """
         # the case isinstance(other, Op) will never happen, since in that
         # case, other.__mul__() will be called instead
-        if isinstance(other, FunctionType) or isinstance(other, LambdaType):
+        if callable(other):
             return Op(compose(other, self._f))
         else:
             try:
                 return Op(lambda x: other * self._f(x))
-            except:
+            except TypeError:
                 return NotImplemented
 
     def __add__(self, other):
@@ -72,13 +70,12 @@ class Op:
         """
         if isinstance(other, Op):
             return Op(lambda x: self._f(x) + other._f(x))
-        elif isinstance(other, FunctionType) or isinstance(other, LambdaType):
+        elif callable(other):
             return Op(lambda x: self._f(x) + other(x))
         else:
             try:
                 return Op(lambda x: self._f(x) + other)
-            except:
-                assert Number  # silence Flake8 until we implement this TODO
+            except TypeError:
                 return NotImplemented
 
     def __radd__(self, other):
@@ -91,12 +88,12 @@ class Op:
         """
         if isinstance(other, Op):
             return Op(lambda x: self._f(x) + other._f(x))
-        elif isinstance(other, FunctionType) or isinstance(other, LambdaType):
+        elif callable(other):
             return Op(lambda x: self._f(x) + other(x))
         else:
             try:
                 return Op(lambda x: self._f(x) + other)
-            except:
+            except TypeError:
                 return NotImplemented
 
     def __sub__(self, other):
@@ -113,11 +110,11 @@ class Op:
 
     def __str__(self):
         """Print self.name"""
-        return self.name
+        return self.name if self.name is not None else f'Op({id(self)})'
 
     def __repr__(self):
         """Print self.name"""
-        return self.name
+        return self.__str__()
 
 identity = Op(lambda x: x, name='id')
 """Op object for the identity operator."""
