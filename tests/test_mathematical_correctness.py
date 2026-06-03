@@ -114,6 +114,20 @@ def test_braided_leibniz_rule_for_odd_differentials():
     assert all(result.passed for result in results)
 
 
+def test_isobaric_braided_differentials_use_x_i_multiplier():
+    _var('x1')
+    _var('x2')
+
+    isobaric = minus_Dn_braided_differentials(3, varletter='x', isobaric=True)
+    plain = minus_Dn_braided_differentials(3, varletter='x', isobaric=False)
+
+    # For i=1 and i=2, the isobaric differential should be x_i * d_i^\pm.
+    assert isobaric[0](Element('x1')) == Element('x1') * plain[0](Element('x1'))
+    assert isobaric[2](Element('x1')) == -Element('x1') * plain[2](Element('x1'))
+    assert isobaric[1](Element('x2')) == Element('x2') * plain[1](Element('x2'))
+    assert isobaric[3](Element('x2')) == -Element('x2') * plain[3](Element('x2'))
+
+
 def test_ground_truth_odd_commutation_family_from_arxiv_style_rules():
     x, y = make_poly_family('x', 'y', commute=-1)
     relation_checks = check_relation_system()

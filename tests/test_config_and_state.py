@@ -34,3 +34,13 @@ def test_isolated_restores_print_and_rewrite_limits():
     assert config.print_options['mulsep'] == ' '
     assert config.print_options['addsep'] == ' + '
     assert config.print_options['use_exponents'] is True
+
+
+def test_reset_restores_rewrite_max_steps_to_default():
+    from spdaot import config
+    reset()
+    baseline = config.rewrite_max_steps
+    config.rewrite_max_steps = baseline + 17
+    reset()
+
+    assert config.rewrite_max_steps == baseline
