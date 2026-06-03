@@ -54,6 +54,8 @@ def reset():
     print_options['addsep'] = ' + '
     print_options['mulsep'] = ' '
     print_options['use_exponents'] = True
+    global rewrite_max_steps
+    rewrite_max_steps = 10000
 
 
 @contextmanager

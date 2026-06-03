@@ -188,7 +188,7 @@ def minus_Dn_braided_differentials(n, varletter='x', isobaric=False):
 
         def braiding(x): return minus_s(x, i, sign=s, varletter=varletter)
         if isobaric:
-            return lambda x: pre_x[i] * \
+            return lambda x: pre_x[i - 1] * \
                 braided_differential(x, x_values, braiding) * s
         else:
             return lambda x: braided_differential(x, x_values, braiding)
