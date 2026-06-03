@@ -1,4 +1,4 @@
-"""spdaot.relation
+r"""spdaot.relation
 
 Overview:
     The only types of relations currently supported are of the form
@@ -25,7 +25,7 @@ from . import config
 
 
 class Relation:
-    """TODO"""
+    """Representation of a rewriting relation."""
 
     def __init__(self, lhs, *rhs):
         """
@@ -68,10 +68,14 @@ class Relation:
 
     def __str__(self):
         """Stringify self."""
-        return str(self.lhs) + ' = ' + \
-            config.print_options['addsep'].join(str(x) for x in self.rhs)
+        rhs = config.print_options['addsep'].join(
+            '{}*{}'.format(coeff, varword) for coeff, varword in self.rhs
+        ) or '0'
+        return str(self.lhs) + ' = ' + rhs
 
     def __repr__(self):
         """Stringify self."""
-        return repr(self.lhs) + ' = ' + \
-            config.print_options['addsep'].join(repr(x) for x in self.rhs)
+        rhs = config.print_options['addsep'].join(
+            '{}*{}'.format(coeff, varword) for coeff, varword in self.rhs
+        ) or '0'
+        return repr(self.lhs) + ' = ' + rhs
